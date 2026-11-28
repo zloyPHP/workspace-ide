@@ -1,0 +1,96 @@
+/* =========================================================================
+   Файл: /_workspace/_resources/_css/theme-emerald.css
+   Тема 1: Emerald Matrix (Глубокий графит и неоновый изумруд)
+   ========================================================================= */
+:root {
+    --bg-main: #060908;
+    --bg-side: #0a0f0d;
+    --bg-bar: #0e1512;
+    --bg-elevated: #131d19;
+    --bg-hover: rgba(16, 185, 129, 0.09);
+    --bg-active: rgba(52, 211, 153, 0.16);
+    --border: rgba(167, 243, 208, 0.12);
+    --border-neon: rgba(16, 185, 129, 0.48);
+    --text-main: #ecfdf5;
+    --text-muted: #86a89b;
+    --neon-cyan: #34d399;
+    --neon-indigo: #059669;
+    --neon-purple: #10b981;
+    --glow-cyan: 0 0 14px rgba(52, 211, 153, 0.3);
+    --glow-indigo: 0 0 16px rgba(16, 185, 129, 0.35);
+    --danger: #f43f5e;
+    --danger-hover: #e11d48;
+    --success: #22c55e;
+}
+
+.ws-login-screen {
+    background:
+        radial-gradient(circle at 20% 20%, rgba(16, 185, 129, 0.18), transparent 45%),
+        radial-gradient(circle at 80% 80%, rgba(52, 211, 153, 0.14), transparent 45%),
+        #050807;
+}
+.ws-login-card {
+    background: rgba(10, 15, 13, 0.9);
+    border-color: rgba(16, 185, 129, 0.34);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7), 0 0 32px rgba(16, 185, 129, 0.15);
+}
+
+.ws-topbar {
+    background: rgba(14, 21, 18, 0.94);
+}
+.ws-topbar::after {
+    background: linear-gradient(90deg, transparent, rgba(52, 211, 153, 0.5), rgba(16, 185, 129, 0.45), transparent);
+}
+
+.ws-btn-primary {
+    background: linear-gradient(135deg, #10b981, #059669);
+    border-color: rgba(52, 211, 153, 0.4);
+    color: #03150e;
+    font-weight: 600;
+}
+.ws-btn-primary:hover:not(:disabled) {
+    box-shadow: 0 0 22px rgba(52, 211, 153, 0.5);
+}
+
+.ws-fm-item:hover { background: #0f1b16; border-color: rgba(52, 211, 153, 0.22); }
+.ws-fm-item.is-active {
+    background: #12241d;
+    border-color: rgba(16, 185, 129, 0.45);
+}
+.ws-fm-item.is-selected,
+.ws-tile.is-selected {
+    background: rgba(16, 185, 129, 0.13);
+    border-color: var(--neon-cyan);
+}
+
+.ws-tile { background: #0b110f; }
+.ws-tile:hover {
+    background: #101916;
+    border-color: rgba(52, 211, 153, 0.48);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5), 0 0 14px rgba(52, 211, 153, 0.18);
+}
+
+.CodeMirror { background: #060908 !important; }
+.CodeMirror-gutters { background: #090e0c !important; }
+.cm-s-material-darker .CodeMirror-selected,
+.CodeMirror-selected { background: rgba(16, 185, 129, 0.22) !important; }
+.cm-s-material-darker.CodeMirror-focused .CodeMirror-selected,
+.CodeMirror-focused .CodeMirror-selected { background: rgba(16, 185, 129, 0.3) !important; }
+.cm-s-material-darker .CodeMirror-cursor { border-left: 2px solid #34d399 !important; }
+
+.ws-statusbar {
+    background: linear-gradient(90deg, #064e3b 0%, #047857 50%, #065f46 100%);
+    border-top-color: rgba(52, 211, 153, 0.4);
+    color: #ecfdf5;
+}
+
+.ws-modal-card {
+    background: rgba(10, 15, 13, 0.98);
+    border-color: rgba(52, 211, 153, 0.35);
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.8), 0 0 28px rgba(16, 185, 129, 0.2);
+}
+.ws-find-float {
+    background: rgba(10, 15, 13, 0.97);
+    border-color: rgba(52, 211, 153, 0.45);
+}
+.ws-find-head { background: #0e1613; }

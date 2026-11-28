@@ -1,0 +1,18 @@
+# Служебные и секретные файлы Workspace IDE
+_workspace/_backups/*
+!_workspace/_backups/.htaccess
+!_workspace/_backups/index.php
+
+_workspace/_resources/_json/.master_pass.php
+_workspace/_resources/_json/.session_salt.php
+_workspace/_resources/_json/.auth_rate.php
+_workspace/_resources/_json/.app_secret.php
+_workspace/_resources/_json/db_config.php
+_workspace/_resources/_json/*.json
+
+# Системные файлы ОС и редакторов
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.log

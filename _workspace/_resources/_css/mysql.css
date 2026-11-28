@@ -1,0 +1,471 @@
+/* =========================================================================
+   Файл: /_workspace/_resources/_css/mysql.css (Часть 1 из 3)
+   Описание: Каркас раздела MySQL, шапка БД, вкладки и карточка подключения
+   ========================================================================= */
+
+.ws-mysql-view {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    background: var(--bg-main);
+    overflow: hidden;
+}
+.ws-mysql-view[hidden] { display: none; }
+
+/* Верхняя информационная панель базы данных */
+.ws-db-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 10px 16px;
+    background: var(--bg-side);
+    border-bottom: 1px solid var(--border);
+    flex-shrink: 0;
+}
+.ws-db-conn-info {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    min-width: 0;
+    flex-wrap: wrap;
+}
+.ws-db-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 3px 10px;
+    border-radius: 99px;
+    background: rgba(56, 189, 248, 0.12);
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    color: var(--neon-cyan);
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.79rem;
+    font-weight: 600;
+}
+.ws-db-meta {
+    font-size: 0.77rem;
+    color: var(--text-muted);
+    font-family: "JetBrains Mono", monospace;
+}
+
+/* Верхние вкладки БД: Структура / SQL / Поиск / Экспорт / Импорт / Дизайнер */
+.ws-db-nav {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 6px 14px;
+    background: var(--bg-bar);
+    border-bottom: 1px solid var(--border);
+    overflow-x: auto;
+    scrollbar-width: none;
+    flex-shrink: 0;
+}
+.ws-db-nav::-webkit-scrollbar { display: none; }
+.ws-db-tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border-radius: 8px;
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--text-muted);
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: 0.16s;
+}
+.ws-db-tab:hover {
+    background: var(--bg-hover);
+    color: var(--text-main);
+}
+.ws-db-tab.active {
+    background: var(--bg-elevated);
+    color: var(--neon-cyan);
+    border-color: var(--border-neon);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+}
+
+/* Основной скроллируемый контейнер контента MySQL */
+.ws-db-body {
+    flex: 1;
+    overflow: auto;
+    -webkit-overflow-scrolling: touch;
+    padding: 14px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* Карточка авторизации / подключения при первом входе */
+.ws-db-auth-wrap {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+}
+.ws-db-auth-card {
+    width: 100%;
+    max-width: 450px;
+    background: var(--bg-side);
+    border: 1px solid var(--border-neon);
+    border-radius: 14px;
+    padding: 22px 20px;
+    box-shadow: 0 18px 48px rgba(0, 0, 0, 0.45);
+}
+.ws-db-auth-title {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 1.08rem;
+    font-weight: 700;
+    color: var(--text-main);
+    margin-bottom: 6px;
+}
+.ws-db-auth-sub {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    margin-bottom: 16px;
+    line-height: 1.45;
+}
+.ws-db-form-grid {
+    display: grid;
+    grid-template-columns: 1fr 100px;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+.ws-db-field {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    margin-bottom: 10px;
+}
+.ws-db-field label {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+}
+.ws-db-detected-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 12px;
+}
+.ws-db-detected-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 8px 10px;
+    border-radius: 8px;
+    background: var(--bg-bar);
+    border: 1px solid var(--border);
+    font-size: 0.8rem;
+    cursor: pointer;
+    transition: 0.15s;
+}
+.ws-db-detected-item:hover {
+    border-color: var(--neon-cyan);
+    background: var(--bg-hover);
+}
+/* =========================================================================
+   Файл: /_workspace/_resources/_css/mysql.css (Часть 2 из 3)
+   Описание: Список таблиц (как в phpMyAdmin), обзор строк и инлайн-правка
+   ========================================================================= */
+
+.ws-db-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+.ws-db-toolbar-left,
+.ws-db-toolbar-right {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.ws-db-table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--bg-side);
+}
+.ws-db-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.82rem;
+    text-align: left;
+}
+.ws-db-table th {
+    padding: 9px 11px;
+    background: var(--bg-bar);
+    color: var(--text-muted);
+    font-weight: 600;
+    font-size: 0.77rem;
+    border-bottom: 1px solid var(--border);
+    white-space: nowrap;
+    user-select: none;
+}
+.ws-db-table th.is-sortable { cursor: pointer; }
+.ws-db-table th.is-sortable:hover { color: var(--neon-cyan); }
+.ws-db-table td {
+    padding: 7px 11px;
+    border-bottom: 1px solid var(--border);
+    color: var(--text-main);
+    vertical-align: middle;
+}
+.ws-db-table tr:last-child td { border-bottom: none; }
+.ws-db-table tbody tr:hover { background: var(--bg-hover); }
+
+.ws-db-tbl-link {
+    color: var(--neon-cyan);
+    font-family: "JetBrains Mono", monospace;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+}
+.ws-db-tbl-link:hover { text-decoration: underline; }
+
+.ws-db-star {
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    cursor: pointer;
+    font-size: 0.95rem;
+    padding: 2px 4px;
+    line-height: 1;
+    transition: 0.15s;
+}
+.ws-db-star.is-fav { color: #facc15; }
+
+/* Кнопки действий в строке таблицы (Обзор, Структура, Поиск, Вставить, Очистить, Удалить) */
+.ws-db-row-acts {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    flex-wrap: nowrap;
+}
+.ws-db-act-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 7px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: var(--bg-bar);
+    color: var(--text-main);
+    font-size: 0.74rem;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: 0.14s;
+}
+.ws-db-act-btn:hover {
+    border-color: var(--neon-cyan);
+    color: var(--neon-cyan);
+    background: var(--bg-hover);
+}
+.ws-db-act-btn.is-danger:hover {
+    border-color: var(--danger);
+    color: var(--danger);
+    background: rgba(244, 63, 94, 0.1);
+}
+
+.ws-db-num {
+    font-family: "JetBrains Mono", monospace;
+    text-align: right;
+    white-space: nowrap;
+}
+.ws-db-mono {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.78rem;
+}
+
+/* Ячейки в режиме «Обзор» данных */
+.ws-db-cell {
+    max-width: 260px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.79rem;
+    cursor: cell;
+}
+.ws-db-cell.is-null {
+    color: var(--text-muted);
+    font-style: italic;
+}
+.ws-db-inline-input {
+    width: 100%;
+    min-width: 110px;
+    padding: 3px 6px;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.79rem;
+    background: var(--bg-main);
+    color: var(--text-main);
+    border: 1px solid var(--neon-cyan);
+    border-radius: 5px;
+    outline: none;
+}
+
+/* Левый сайдбар: компактный список таблиц на вкладке MySQL */
+.ws-db-side-list {
+    flex: 1;
+    overflow-y: auto;
+    padding: 6px;
+}
+.ws-db-side-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    padding: 6px 9px;
+    border-radius: 7px;
+    border: 1px solid transparent;
+    cursor: pointer;
+    font-size: 0.82rem;
+    transition: 0.14s;
+}
+.ws-db-side-item:hover {
+    background: var(--bg-hover);
+    border-color: var(--border);
+}
+.ws-db-side-item.active {
+    background: var(--bg-active);
+    border-color: var(--border-neon);
+    color: var(--neon-cyan);
+}
+.ws-db-side-name {
+    font-family: "JetBrains Mono", monospace;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.ws-db-side-cnt {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.71rem;
+    color: var(--text-muted);
+    background: var(--bg-bar);
+    padding: 1px 6px;
+    border-radius: 99px;
+    flex-shrink: 0;
+}
+/* =========================================================================
+   Файл: /_workspace/_resources/_css/mysql.css (Часть 3 из 3)
+   Описание: SQL-консоль, Экспорт/Импорт, Дизайнер ER-схемы и адаптив
+   ========================================================================= */
+
+.ws-sql-editor-box {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    height: 190px;
+    background: var(--bg-main);
+}
+.ws-sql-editor-box .CodeMirror { height: 100% !important; }
+
+.ws-sql-templates {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.ws-db-card {
+    background: var(--bg-side);
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    padding: 14px 16px;
+}
+.ws-db-card h4 {
+    font-size: 0.9rem;
+    margin-bottom: 10px;
+    color: var(--text-main);
+}
+
+.ws-db-grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+}
+
+/* Дизайнер ER-схемы таблиц */
+.ws-designer-stage {
+    position: relative;
+    min-height: 460px;
+    background:
+        radial-gradient(circle, rgba(148, 163, 184, 0.16) 1px, transparent 1px),
+        var(--bg-side);
+    background-size: 20px 20px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: auto;
+    padding: 18px;
+}
+.ws-designer-nodes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    align-items: flex-start;
+    position: relative;
+    z-index: 2;
+}
+.ws-er-node {
+    width: 220px;
+    background: var(--bg-elevated);
+    border: 1px solid var(--border-neon);
+    border-radius: 9px;
+    overflow: hidden;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+.ws-er-head {
+    padding: 7px 10px;
+    background: var(--bg-bar);
+    border-bottom: 1px solid var(--border);
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--neon-cyan);
+    cursor: pointer;
+}
+.ws-er-col {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    padding: 4px 10px;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.74rem;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.08);
+}
+.ws-er-col:last-child { border-bottom: none; }
+.ws-er-key {
+    font-size: 0.65rem;
+    padding: 1px 4px;
+    border-radius: 4px;
+    background: rgba(250, 204, 21, 0.18);
+    color: #facc15;
+    font-weight: 700;
+}
+.ws-er-type { color: var(--text-muted); font-size: 0.7rem; }
+
+/* Кнопка иконки базы данных */
+.ico-db {
+    -webkit-mask-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJibGFjayIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxlbGxpcHNlIGN4PSIxMiIgY3k9IjUiIHJ4PSI5IiByeT0iMyIvPjxwYXRoIGQ9Ik0yMSAxMmMwIDEuNjYtNCAzLTkgM3MtOS0xLjM0LTktMyIvPjxwYXRoIGQ9Ik0zIDV2MTRjMCAxLjY2IDQgMyA5IDNzOS0xLjM0IDktM1Y1Ii8+PC9zdmc+");
+    mask-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJibGFjayIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxlbGxpcHNlIGN4PSIxMiIgY3k9IjUiIHJ4PSI5IiByeT0iMyIvPjxwYXRoIGQ9Ik0yMSAxMmMwIDEuNjYtNCAzLTkgM3MtOS0xLjM0LTktMyIvPjxwYXRoIGQ9Ik0zIDV2MTRjMCAxLjY2IDQgMyA5IDNzOS0xLjM0IDktM1Y1Ii8+PC9zdmc+");
+}
+
+@media (max-width: 768px) {
+    .ws-db-grid-2,
+    .ws-db-form-grid { grid-template-columns: 1fr; }
+    .ws-db-body { padding: 10px; }
+    .ws-side-tab { font-size: 0.77rem; padding: 7px 4px; gap: 4px; }
+}

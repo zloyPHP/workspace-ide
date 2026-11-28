@@ -1,0 +1,228 @@
+/* =========================================================================
+   Файл: /_workspace/_resources/_css/theme-light-porcelain.css
+   Тема 5: Daylight Porcelain (Чистый светлый интерфейс в стиле Linear Light)
+   ========================================================================= */
+:root {
+    --bg-main: #f8fafc;
+    --bg-side: #f1f5f9;
+    --bg-bar: #ffffff;
+    --bg-elevated: #e2e8f0;
+    --bg-hover: rgba(37, 99, 235, 0.08);
+    --bg-active: rgba(37, 99, 235, 0.14);
+    --border: rgba(15, 23, 42, 0.11);
+    --border-neon: rgba(37, 99, 235, 0.45);
+    --text-main: #0f172a;
+    --text-muted: #64748b;
+    --neon-cyan: #2563eb;
+    --neon-indigo: #4f46e5;
+    --neon-purple: #7c3aed;
+    --glow-cyan: 0 2px 10px rgba(37, 99, 235, 0.16);
+    --glow-indigo: 0 4px 12px rgba(79, 70, 229, 0.22);
+    --danger: #e11d48;
+    --danger-hover: #be123c;
+    --success: #059669;
+}
+
+::-webkit-scrollbar-thumb { background: rgba(15, 23, 42, 0.18); }
+::-webkit-scrollbar-thumb:hover { background: rgba(37, 99, 235, 0.45); }
+
+.ws-login-screen {
+    background:
+        radial-gradient(circle at 20% 20%, rgba(37, 99, 235, 0.1), transparent 45%),
+        radial-gradient(circle at 80% 80%, rgba(99, 102, 241, 0.08), transparent 45%),
+        #f1f5f9;
+}
+.ws-login-card {
+    background: rgba(255, 255, 255, 0.94);
+    border-color: rgba(37, 99, 235, 0.22);
+    box-shadow: 0 20px 50px rgba(15, 23, 42, 0.1);
+}
+.ws-login-logo { color: #0f172a; text-shadow: none; }
+
+.ws-input {
+    background: #ffffff;
+    border-color: rgba(15, 23, 42, 0.16);
+    color: #0f172a;
+}
+.ws-btn-ghost {
+    background: #ffffff;
+    border-color: rgba(15, 23, 42, 0.12);
+    color: #1e293b;
+}
+.ws-btn-ghost:hover:not(:disabled) {
+    background: #eff6ff;
+    color: #1d4ed8;
+}
+
+.ws-topbar {
+    background: rgba(255, 255, 255, 0.94);
+    border-bottom-color: rgba(15, 23, 42, 0.1);
+}
+.ws-topbar::after {
+    background: linear-gradient(90deg, transparent, rgba(37, 99, 235, 0.3), transparent);
+}
+.ws-brand-title { color: #0f172a; }
+.ws-root-badge {
+    background: rgba(37, 99, 235, 0.09);
+    color: #1d4ed8;
+    border-color: rgba(37, 99, 235, 0.25);
+}
+
+.ws-view-switch {
+    background: #f1f5f9;
+    border-color: rgba(15, 23, 42, 0.1);
+}
+.ws-view-btn:hover { color: #0f172a; }
+.ws-view-btn.active {
+    background: #ffffff;
+    color: #2563eb;
+    border-color: rgba(37, 99, 235, 0.28);
+    box-shadow: 0 1px 4px rgba(15, 23, 42, 0.08);
+}
+
+.ws-side-tabs { background: #e2e8f0; }
+.ws-side-tab:hover { color: #0f172a; background: rgba(255, 255, 255, 0.5); }
+.ws-side-tab.active {
+    background: #ffffff;
+    color: #0f172a;
+    border-color: rgba(37, 99, 235, 0.25);
+    box-shadow: 0 1px 4px rgba(15, 23, 42, 0.08);
+}
+
+.ws-tool-btn {
+    background: #ffffff;
+    color: #1e293b;
+}
+.ws-tool-btn:hover { background: #eff6ff; color: #2563eb; }
+.ws-breadcrumbs { background: #f8fafc; }
+
+.ws-fm-item:hover { background: #e2e8f0; border-color: rgba(37, 99, 235, 0.2); }
+.ws-fm-item.is-active {
+    background: #dbeafe;
+    border-color: rgba(37, 99, 235, 0.35);
+    color: #1e3a8a;
+}
+.ws-fm-item.is-selected,
+.ws-tile.is-selected {
+    background: rgba(37, 99, 235, 0.1);
+    border-color: #2563eb;
+}
+.ws-perm-tag {
+    background: rgba(15, 23, 42, 0.05);
+    color: #475569;
+}
+
+.ws-tabs-bar { background: #e2e8f0; }
+.ws-tab:hover { background: rgba(255, 255, 255, 0.6); color: #0f172a; }
+.ws-tab.active {
+    background: #ffffff;
+    color: #0f172a;
+    border-color: rgba(37, 99, 235, 0.3);
+    box-shadow: 0 1px 4px rgba(15, 23, 42, 0.08);
+}
+
+.ws-grid-header { background: rgba(255, 255, 255, 0.9); }
+.ws-grid-editor-bar { background: #eff6ff; }
+.ws-grid-ed-info { color: #0f172a; }
+
+.ws-tile {
+    background: #ffffff;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+}
+.ws-tile:hover {
+    background: #ffffff;
+    border-color: #2563eb;
+    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08);
+}
+.ws-tile-thumb {
+    background: #f1f5f9;
+    border-color: rgba(15, 23, 42, 0.06);
+}
+.ws-tile-menu-btn {
+    background: rgba(255, 255, 255, 0.9);
+    color: #475569;
+}
+.ws-tile-ext {
+    background: rgba(255, 255, 255, 0.95);
+    color: #2563eb;
+}
+
+/* Адаптация редактора CodeMirror под светлую тему */
+.CodeMirror,
+.cm-s-material-darker.CodeMirror {
+    background: #ffffff !important;
+    color: #1e293b !important;
+}
+.CodeMirror-gutters,
+.cm-s-material-darker .CodeMirror-gutters {
+    background: #f8fafc !important;
+    border-right: 1px solid rgba(15, 23, 42, 0.09) !important;
+}
+.cm-s-material-darker .CodeMirror-linenumber { color: #94a3b8 !important; }
+.cm-s-material-darker .CodeMirror-cursor { border-left: 2px solid #2563eb !important; }
+.cm-s-material-darker .CodeMirror-selected,
+.CodeMirror-selected { background: rgba(37, 99, 235, 0.16) !important; }
+.cm-s-material-darker.CodeMirror-focused .CodeMirror-selected,
+.CodeMirror-focused .CodeMirror-selected { background: rgba(37, 99, 235, 0.22) !important; }
+.cm-s-material-darker .cm-keyword { color: #7c3aed !important; font-weight: 500; }
+.cm-s-material-darker .cm-def,
+.cm-s-material-darker .cm-variable-2 { color: #2563eb !important; }
+.cm-s-material-darker .cm-variable,
+.cm-s-material-darker .cm-property { color: #0f172a !important; }
+.cm-s-material-darker .cm-string,
+.cm-s-material-darker .cm-string-2 { color: #059669 !important; }
+.cm-s-material-darker .cm-number,
+.cm-s-material-darker .cm-atom { color: #d97706 !important; }
+.cm-s-material-darker .cm-comment { color: #94a3b8 !important; font-style: italic; }
+.cm-s-material-darker .cm-tag { color: #e11d48 !important; }
+.cm-s-material-darker .cm-attribute { color: #0284c7 !important; }
+.cm-s-material-darker .cm-operator { color: #475569 !important; }
+
+.ws-statusbar {
+    background: linear-gradient(90deg, #1e40af 0%, #2563eb 50%, #0284c7 100%);
+    color: #ffffff;
+}
+
+.ws-batch-bar {
+    background: rgba(255, 255, 255, 0.96);
+    border-color: rgba(37, 99, 235, 0.4);
+    box-shadow: 0 14px 34px rgba(15, 23, 42, 0.16);
+}
+.ws-modal-backdrop { background: rgba(15, 23, 42, 0.45); }
+.ws-modal-card {
+    background: #ffffff;
+    border-color: rgba(15, 23, 42, 0.14);
+    box-shadow: 0 24px 60px rgba(15, 23, 42, 0.2);
+}
+.ws-modal-head { background: #f8fafc; }
+.ws-modal-head strong,
+.ws-props-table td,
+.ws-bak-name,
+.ws-upload-name,
+.ws-radio-card strong { color: #0f172a; }
+.ws-modal-text { color: #334155; }
+.ws-chmod-grid,
+.ws-upload-item,
+.ws-radio-card,
+.ws-modal-tabs,
+.ws-folder-pick-box { background: #f8fafc; }
+.ws-modal-tab.active { background: #ffffff; color: #2563eb; }
+.ws-action-item:hover { color: #0f172a; }
+
+.ws-find-float {
+    background: rgba(255, 255, 255, 0.97);
+    border-color: rgba(37, 99, 235, 0.35);
+    box-shadow: 0 16px 40px rgba(15, 23, 42, 0.16);
+}
+.ws-find-head { background: #f1f5f9; }
+.ws-find-title { color: #0f172a; }
+
+.ws-toast {
+    background: #ffffff;
+    color: #0f172a;
+    box-shadow: 0 10px 28px rgba(15, 23, 42, 0.14);
+}
+.ws-tooltip {
+    background: #0f172a;
+    color: #ffffff;
+}

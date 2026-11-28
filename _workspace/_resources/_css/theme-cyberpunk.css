@@ -1,0 +1,178 @@
+/* =========================================================================
+   Файл: /_workspace/_resources/_css/theme-cyberpunk.css
+   Тема 8: Cyberpunk 2077 (Ночной Найт-Сити: электрик-циан, неон-жёлтый и маджента)
+   ========================================================================= */
+:root {
+    --bg-main: #06060c;
+    --bg-side: #0b0a14;
+    --bg-bar: #100e1c;
+    --bg-elevated: #171429;
+    --bg-hover: rgba(0, 245, 212, 0.09);
+    --bg-active: rgba(255, 42, 109, 0.16);
+    --border: rgba(0, 245, 212, 0.16);
+    --border-neon: rgba(0, 245, 212, 0.65);
+    --text-main: #f0f9ff;
+    --text-muted: #8b8fa8;
+    --neon-cyan: #00f5d4;
+    --neon-indigo: #ff2a6d;
+    --neon-purple: #fcee0a;
+    --glow-cyan: 0 0 16px rgba(0, 245, 212, 0.42);
+    --glow-indigo: 0 0 18px rgba(255, 42, 109, 0.45);
+    --danger: #ff2a6d;
+    --danger-hover: #e01e5a;
+    --success: #00f5d4;
+}
+
+.ws-login-screen {
+    background:
+        radial-gradient(circle at 18% 20%, rgba(255, 42, 109, 0.22), transparent 44%),
+        radial-gradient(circle at 82% 80%, rgba(0, 245, 212, 0.18), transparent 44%),
+        #05050a;
+}
+.ws-login-card {
+    background: rgba(11, 10, 20, 0.92);
+    border-color: rgba(0, 245, 212, 0.45);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85), 0 0 32px rgba(255, 42, 109, 0.22);
+}
+.ws-login-logo {
+    color: #fcee0a;
+    text-shadow: 0 0 14px rgba(252, 238, 10, 0.55);
+}
+
+.ws-topbar {
+    background: rgba(16, 14, 28, 0.95);
+    border-bottom-color: rgba(0, 245, 212, 0.24);
+}
+.ws-topbar::after {
+    height: 2px;
+    background: linear-gradient(90deg, #ff2a6d, #fcee0a, #00f5d4, #ff2a6d);
+}
+.ws-root-badge {
+    background: rgba(252, 238, 10, 0.12);
+    color: #fcee0a;
+    border-color: rgba(252, 238, 10, 0.45);
+    box-shadow: 0 0 10px rgba(252, 238, 10, 0.18);
+}
+
+.ws-view-btn.active {
+    background: #1a1630;
+    color: #00f5d4;
+    border-color: rgba(0, 245, 212, 0.55);
+    box-shadow: 0 0 14px rgba(0, 245, 212, 0.25);
+}
+
+.ws-side-tab.active {
+    background: #1a1630;
+    color: #fcee0a;
+    border-color: rgba(252, 238, 10, 0.42);
+    box-shadow: 0 0 12px rgba(252, 238, 10, 0.15);
+}
+
+.ws-btn-primary {
+    background: linear-gradient(135deg, #ff2a6d, #d90429);
+    border-color: rgba(255, 42, 109, 0.65);
+    color: #ffffff;
+    text-shadow: 0 0 8px rgba(0, 0, 0, 0.5);
+    box-shadow: 0 0 16px rgba(255, 42, 109, 0.42);
+}
+.ws-btn-primary:hover:not(:disabled) {
+    box-shadow: 0 0 24px rgba(255, 42, 109, 0.68), 0 0 10px rgba(0, 245, 212, 0.35);
+}
+
+.ws-tool-btn:hover,
+.ws-btn-ghost:hover:not(:disabled) {
+    border-color: #00f5d4;
+    color: #00f5d4;
+    box-shadow: 0 0 12px rgba(0, 245, 212, 0.22);
+}
+.ws-tool-btn.is-active,
+.ws-btn-ghost.is-active {
+    background: rgba(252, 238, 10, 0.14);
+    border-color: #fcee0a;
+    color: #fcee0a;
+    box-shadow: 0 0 14px rgba(252, 238, 10, 0.28);
+}
+
+.ws-fm-item:hover {
+    background: #141226;
+    border-color: rgba(0, 245, 212, 0.3);
+}
+.ws-fm-item.is-active {
+    background: linear-gradient(90deg, rgba(255, 42, 109, 0.2), rgba(0, 245, 212, 0.08));
+    border-color: rgba(255, 42, 109, 0.55);
+    box-shadow: inset 3px 0 0 #fcee0a;
+}
+.ws-fm-item.is-selected,
+.ws-tile.is-selected {
+    background: rgba(0, 245, 212, 0.14);
+    border-color: #00f5d4;
+    box-shadow: 0 0 16px rgba(0, 245, 212, 0.28);
+}
+
+.ws-tab.active {
+    background: #171429;
+    color: #00f5d4;
+    border-color: rgba(0, 245, 212, 0.5);
+    box-shadow: 0 0 14px rgba(0, 245, 212, 0.22), inset 0 1px 0 rgba(252, 238, 10, 0.4);
+}
+.ws-tab-dirty {
+    background: #fcee0a;
+    box-shadow: 0 0 10px #fcee0a;
+}
+
+.ws-tile {
+    background: #0d0b18;
+    border-color: rgba(0, 245, 212, 0.14);
+}
+.ws-tile:hover {
+    background: #141126;
+    border-color: #00f5d4;
+    box-shadow: 0 8px 26px rgba(0, 0, 0, 0.65), 0 0 18px rgba(0, 245, 212, 0.28);
+}
+.ws-tile-ext {
+    background: rgba(6, 6, 12, 0.92);
+    color: #fcee0a;
+    border-color: rgba(252, 238, 10, 0.45);
+}
+
+.CodeMirror { background: #06060c !important; }
+.CodeMirror-gutters {
+    background: #0a0912 !important;
+    border-right: 1px solid rgba(0, 245, 212, 0.16) !important;
+}
+.cm-s-material-darker .CodeMirror-selected,
+.CodeMirror-selected { background: rgba(0, 245, 212, 0.22) !important; }
+.cm-s-material-darker.CodeMirror-focused .CodeMirror-selected,
+.CodeMirror-focused .CodeMirror-selected { background: rgba(255, 42, 109, 0.26) !important; }
+.cm-s-material-darker .CodeMirror-cursor { border-left: 2px solid #fcee0a !important; }
+
+.ws-statusbar {
+    background: linear-gradient(90deg, #701a75 0%, #be123c 50%, #0f766e 100%);
+    border-top: 1px solid #00f5d4;
+    color: #ffffff;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
+}
+
+.ws-batch-bar {
+    background: rgba(11, 10, 20, 0.97);
+    border-color: #00f5d4;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.85), 0 0 24px rgba(0, 245, 212, 0.35);
+}
+
+.ws-modal-card {
+    background: rgba(11, 10, 20, 0.98);
+    border-color: rgba(0, 245, 212, 0.5);
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.88), 0 0 32px rgba(255, 42, 109, 0.26);
+}
+.ws-find-float {
+    background: rgba(11, 10, 20, 0.97);
+    border-color: rgba(0, 245, 212, 0.55);
+    box-shadow: 0 18px 48px rgba(0, 0, 0, 0.85), 0 0 24px rgba(0, 245, 212, 0.28);
+}
+.ws-find-head { background: #131024; }
+.ws-tooltip {
+    background: #0b0a14;
+    border-color: #fcee0a;
+    color: #fcee0a;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.8), 0 0 14px rgba(252, 238, 10, 0.28);
+}

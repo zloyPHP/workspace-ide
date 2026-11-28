@@ -1,0 +1,109 @@
+/* =========================================================================
+   Файл: /_workspace/_resources/_css/theme-linear.css
+   Тема 4: Minimalist Slate / Linear Dark (Строгий графит без яркого неона)
+   ========================================================================= */
+:root {
+    --bg-main: #0a0a0c;
+    --bg-side: #0f1013;
+    --bg-bar: #141519;
+    --bg-elevated: #1c1e24;
+    --bg-hover: rgba(255, 255, 255, 0.05);
+    --bg-active: rgba(96, 165, 250, 0.14);
+    --border: rgba(255, 255, 255, 0.09);
+    --border-neon: rgba(147, 197, 253, 0.35);
+    --text-main: #f4f4f6;
+    --text-muted: #8e929f;
+    --neon-cyan: #60a5fa;
+    --neon-indigo: #3b82f6;
+    --neon-purple: #818cf8;
+    --glow-cyan: none;
+    --glow-indigo: none;
+    --danger: #ef4444;
+    --danger-hover: #dc2626;
+    --success: #10b981;
+}
+
+.ws-login-screen {
+    background: radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.04), transparent 55%), #09090b;
+}
+.ws-login-card {
+    background: #111216;
+    border-color: rgba(255, 255, 255, 0.12);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75);
+}
+.ws-login-logo { text-shadow: none; }
+
+.ws-topbar {
+    background: #111216;
+}
+.ws-topbar::after {
+    display: none;
+}
+
+.ws-btn-primary {
+    background: #2563eb;
+    border-color: rgba(96, 165, 250, 0.35);
+    color: #ffffff;
+    box-shadow: none;
+}
+.ws-btn-primary:hover:not(:disabled) {
+    background: #3b82f6;
+    filter: none;
+    box-shadow: none;
+}
+.ws-btn-danger {
+    background: #dc2626;
+    box-shadow: none;
+}
+
+.ws-view-btn.active,
+.ws-side-tab.active,
+.ws-tab.active {
+    box-shadow: none;
+}
+
+.ws-fm-item:hover { background: #16181d; border-color: rgba(255, 255, 255, 0.08); }
+.ws-fm-item.is-active {
+    background: #1b1e26;
+    border-color: rgba(96, 165, 250, 0.35);
+}
+.ws-fm-item.is-selected,
+.ws-tile.is-selected {
+    background: rgba(96, 165, 250, 0.12);
+    border-color: #60a5fa;
+    box-shadow: none;
+}
+
+.ws-tile { background: #111216; }
+.ws-tile:hover {
+    background: #16181d;
+    border-color: rgba(255, 255, 255, 0.2);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+    transform: translateY(-1px);
+}
+
+.CodeMirror { background: #0a0a0c !important; }
+.CodeMirror-gutters { background: #0d0e11 !important; }
+.cm-s-material-darker .CodeMirror-selected,
+.CodeMirror-selected { background: rgba(96, 165, 250, 0.22) !important; }
+.cm-s-material-darker.CodeMirror-focused .CodeMirror-selected,
+.CodeMirror-focused .CodeMirror-selected { background: rgba(96, 165, 250, 0.28) !important; }
+.cm-s-material-darker .CodeMirror-cursor { border-left: 2px solid #60a5fa !important; }
+
+.ws-statusbar {
+    background: #141519;
+    border-top: 1px solid rgba(255, 255, 255, 0.09);
+    color: #a1a1aa;
+}
+
+.ws-modal-card {
+    background: #121318;
+    border-color: rgba(255, 255, 255, 0.14);
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.85);
+}
+.ws-find-float {
+    background: #121318;
+    border-color: rgba(255, 255, 255, 0.16);
+    box-shadow: 0 18px 48px rgba(0, 0, 0, 0.8);
+}
+.ws-find-head { background: #171920; }

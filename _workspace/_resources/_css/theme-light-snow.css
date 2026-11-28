@@ -1,0 +1,224 @@
+/* =========================================================================
+   Файл: /_workspace/_resources/_css/theme-light-snow.css
+   Тема 7: Soft Snow (Чистый нейтральный белый с пониженной яркостью)
+   ========================================================================= */
+:root {
+    --bg-main: #f3f4f6;
+    --bg-side: #eceef1;
+    --bg-bar: #e5e7eb;
+    --bg-elevated: #dcdfe4;
+    --bg-hover: rgba(17, 24, 39, 0.06);
+    --bg-active: rgba(37, 99, 235, 0.12);
+    --border: rgba(17, 24, 39, 0.1);
+    --border-neon: rgba(37, 99, 235, 0.42);
+    --text-main: #18181b;
+    --text-muted: #6b7280;
+    --neon-cyan: #2563eb;
+    --neon-indigo: #4338ca;
+    --neon-purple: #6d28d9;
+    --glow-cyan: 0 2px 8px rgba(37, 99, 235, 0.14);
+    --glow-indigo: 0 3px 10px rgba(67, 56, 202, 0.18);
+    --danger: #dc2626;
+    --danger-hover: #b91c1c;
+    --success: #059669;
+}
+
+::-webkit-scrollbar-thumb { background: rgba(17, 24, 39, 0.16); }
+::-webkit-scrollbar-thumb:hover { background: rgba(37, 99, 235, 0.4); }
+
+.ws-login-screen {
+    background: radial-gradient(circle at 50% 0%, rgba(37, 99, 235, 0.07), transparent 55%), #e9ebef;
+}
+.ws-login-card {
+    background: #f8f9fa;
+    border-color: rgba(17, 24, 39, 0.12);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.08);
+}
+.ws-login-logo { color: #18181b; text-shadow: none; }
+
+.ws-input {
+    background: #fafafa;
+    border-color: rgba(17, 24, 39, 0.15);
+    color: #18181b;
+}
+.ws-btn-ghost {
+    background: #f9fafb;
+    border-color: rgba(17, 24, 39, 0.12);
+    color: #27272a;
+}
+.ws-btn-ghost:hover:not(:disabled) {
+    background: #eff6ff;
+    color: #1d4ed8;
+}
+
+.ws-topbar {
+    background: rgba(236, 238, 241, 0.96);
+    border-bottom-color: rgba(17, 24, 39, 0.1);
+}
+.ws-topbar::after { display: none; }
+.ws-brand-title { color: #18181b; }
+.ws-root-badge {
+    background: rgba(37, 99, 235, 0.08);
+    color: #1d4ed8;
+    border-color: rgba(37, 99, 235, 0.22);
+}
+
+.ws-view-switch {
+    background: #dfe2e7;
+    border-color: rgba(17, 24, 39, 0.09);
+}
+.ws-view-btn:hover { color: #18181b; }
+.ws-view-btn.active {
+    background: #f9fafb;
+    color: #2563eb;
+    border-color: rgba(37, 99, 235, 0.26);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+}
+
+.ws-side-tabs { background: #e2e4e9; }
+.ws-side-tab:hover { color: #18181b; background: rgba(255, 255, 255, 0.45); }
+.ws-side-tab.active {
+    background: #f8f9fa;
+    color: #18181b;
+    border-color: rgba(37, 99, 235, 0.24);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+}
+
+.ws-tool-btn {
+    background: #f9fafb;
+    color: #27272a;
+}
+.ws-tool-btn:hover { background: #eff6ff; color: #2563eb; }
+.ws-breadcrumbs { background: #f3f4f6; }
+
+.ws-fm-item:hover { background: #e2e5ea; border-color: rgba(37, 99, 235, 0.18); }
+.ws-fm-item.is-active {
+    background: #dbeafe;
+    border-color: rgba(37, 99, 235, 0.32);
+    color: #1e3a8a;
+}
+.ws-fm-item.is-selected,
+.ws-tile.is-selected {
+    background: rgba(37, 99, 235, 0.09);
+    border-color: #2563eb;
+}
+.ws-perm-tag {
+    background: rgba(17, 24, 39, 0.05);
+    color: #52525b;
+}
+
+.ws-tabs-bar { background: #e2e4e9; }
+.ws-tab:hover { background: rgba(255, 255, 255, 0.5); color: #18181b; }
+.ws-tab.active {
+    background: #f8f9fa;
+    color: #18181b;
+    border-color: rgba(37, 99, 235, 0.28);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+}
+
+.ws-grid-header { background: rgba(236, 238, 241, 0.92); }
+.ws-grid-editor-bar { background: #e8eef7; }
+.ws-grid-ed-info { color: #18181b; }
+
+.ws-tile {
+    background: #f9fafb;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+.ws-tile:hover {
+    background: #ffffff;
+    border-color: #2563eb;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.07);
+}
+.ws-tile-thumb {
+    background: #eef0f4;
+    border-color: rgba(17, 24, 39, 0.06);
+}
+.ws-tile-menu-btn {
+    background: rgba(248, 249, 250, 0.92);
+    color: #52525b;
+}
+.ws-tile-ext {
+    background: rgba(248, 249, 250, 0.95);
+    color: #2563eb;
+}
+
+/* Редактор CodeMirror: приглушённый матово-белый фон (#f8f9fa) без режущей яркости */
+.CodeMirror,
+.cm-s-material-darker.CodeMirror {
+    background: #f8f9fa !important;
+    color: #1f2937 !important;
+}
+.CodeMirror-gutters,
+.cm-s-material-darker .CodeMirror-gutters {
+    background: #f1f3f5 !important;
+    border-right: 1px solid rgba(17, 24, 39, 0.08) !important;
+}
+.cm-s-material-darker .CodeMirror-linenumber { color: #9ca3af !important; }
+.cm-s-material-darker .CodeMirror-cursor { border-left: 2px solid #2563eb !important; }
+.cm-s-material-darker .CodeMirror-selected,
+.CodeMirror-selected { background: rgba(37, 99, 235, 0.14) !important; }
+.cm-s-material-darker.CodeMirror-focused .CodeMirror-selected,
+.CodeMirror-focused .CodeMirror-selected { background: rgba(37, 99, 235, 0.2) !important; }
+.cm-s-material-darker .cm-keyword { color: #7c3aed !important; font-weight: 500; }
+.cm-s-material-darker .cm-def,
+.cm-s-material-darker .cm-variable-2 { color: #1d4ed8 !important; }
+.cm-s-material-darker .cm-variable,
+.cm-s-material-darker .cm-property { color: #18181b !important; }
+.cm-s-material-darker .cm-string,
+.cm-s-material-darker .cm-string-2 { color: #047857 !important; }
+.cm-s-material-darker .cm-number,
+.cm-s-material-darker .cm-atom { color: #b45309 !important; }
+.cm-s-material-darker .cm-comment { color: #9ca3af !important; font-style: italic; }
+.cm-s-material-darker .cm-tag { color: #dc2626 !important; }
+.cm-s-material-darker .cm-attribute { color: #0369a1 !important; }
+.cm-s-material-darker .cm-operator { color: #4b5563 !important; }
+
+.ws-statusbar {
+    background: #e2e5ea;
+    border-top: 1px solid rgba(17, 24, 39, 0.1);
+    color: #374151;
+}
+
+.ws-batch-bar {
+    background: rgba(248, 249, 250, 0.97);
+    border-color: rgba(37, 99, 235, 0.35);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.14);
+}
+.ws-modal-backdrop { background: rgba(17, 24, 39, 0.42); }
+.ws-modal-card {
+    background: #f8f9fa;
+    border-color: rgba(17, 24, 39, 0.14);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.18);
+}
+.ws-modal-head { background: #eceef1; }
+.ws-modal-head strong,
+.ws-props-table td,
+.ws-bak-name,
+.ws-upload-name,
+.ws-radio-card strong { color: #18181b; }
+.ws-modal-text { color: #374151; }
+.ws-chmod-grid,
+.ws-upload-item,
+.ws-radio-card,
+.ws-modal-tabs,
+.ws-folder-pick-box { background: #eef0f3; }
+.ws-modal-tab.active { background: #f9fafb; color: #2563eb; }
+.ws-action-item:hover { color: #18181b; }
+
+.ws-find-float {
+    background: rgba(248, 249, 250, 0.98);
+    border-color: rgba(37, 99, 235, 0.32);
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.14);
+}
+.ws-find-head { background: #eceef1; }
+.ws-find-title { color: #18181b; }
+
+.ws-toast {
+    background: #f9fafb;
+    color: #18181b;
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.12);
+}
+.ws-tooltip {
+    background: #18181b;
+    color: #f9fafb;
+}

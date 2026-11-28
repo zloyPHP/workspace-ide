@@ -1,0 +1,948 @@
+/* =========================================================================
+   Файл: /_workspace/_resources/_css/workspace.css (Часть 1 из 5)
+   Описание: Палитра Deep Obsidian & Neon, скроллбары, вход и контролы
+   ========================================================================= */
+:root {
+    --bg-main: #080a0f;
+    --bg-side: #0d1017;
+    --bg-bar: #111520;
+    --bg-elevated: #161b29;
+    --bg-hover: rgba(56, 189, 248, 0.08);
+    --bg-active: rgba(99, 102, 241, 0.16);
+    --border: rgba(148, 163, 184, 0.12);
+    --border-neon: rgba(56, 189, 248, 0.45);
+    --text-main: #f1f5f9;
+    --text-muted: #8b9bb4;
+    --neon-cyan: #38bdf8;
+    --neon-indigo: #6366f1;
+    --neon-purple: #a855f7;
+    --glow-cyan: 0 0 14px rgba(56, 189, 248, 0.28);
+    --glow-indigo: 0 0 16px rgba(99, 102, 241, 0.35);
+    --danger: #f43f5e;
+    --danger-hover: #e11d48;
+    --success: #10b981;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.18); border-radius: 99px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(56, 189, 248, 0.45); }
+
+html, body {
+    height: 100%;
+    height: 100dvh;
+    background: var(--bg-main);
+    color: var(--text-main);
+    font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+    font-size: 14px;
+    overflow: hidden;
+}
+
+/* Экран авторизации */
+.ws-login-screen {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    background:
+        radial-gradient(circle at 20% 20%, rgba(99, 102, 241, 0.16), transparent 45%),
+        radial-gradient(circle at 80% 80%, rgba(56, 189, 248, 0.14), transparent 45%),
+        #07090e;
+}
+.ws-login-card {
+    width: 100%;
+    max-width: 370px;
+    background: rgba(13, 16, 23, 0.88);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(99, 102, 241, 0.28);
+    border-radius: 16px;
+    padding: 30px 24px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65), 0 0 30px rgba(99, 102, 241, 0.12);
+}
+.ws-login-logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    font-size: 1.4rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin-bottom: 6px;
+    color: #fff;
+    text-shadow: 0 0 18px rgba(56, 189, 248, 0.4);
+}
+.ws-login-sub { text-align: center; color: var(--text-muted); font-size: 0.85rem; margin-bottom: 20px; }
+.ws-login-err {
+    background: rgba(244, 63, 94, 0.12);
+    border: 1px solid rgba(244, 63, 94, 0.4);
+    color: #fda4af;
+    padding: 9px 12px;
+    border-radius: 9px;
+    font-size: 0.84rem;
+    margin-bottom: 14px;
+}
+
+/* Поля ввода и кнопки */
+.ws-input {
+    width: 100%;
+    background: #07090e;
+    border: 1px solid var(--border);
+    color: var(--text-main);
+    padding: 9px 12px;
+    border-radius: 9px;
+    font-size: 0.88rem;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+.ws-input:focus {
+    border-color: var(--neon-cyan);
+    box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.14);
+}
+.ws-input-sm { padding: 7px 10px; font-size: 0.82rem; }
+
+.ws-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 7px 13px;
+    border-radius: 9px;
+    border: 1px solid transparent;
+    font-size: 0.83rem;
+    font-weight: 500;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.18s ease;
+    white-space: nowrap;
+}
+.ws-btn:disabled { opacity: 0.38; cursor: not-allowed; box-shadow: none !important; }
+.ws-btn-sm { padding: 5px 10px; font-size: 0.79rem; border-radius: 7px; }
+.ws-btn-sq { padding: 7px 9px; flex-shrink: 0; }
+.ws-btn-primary {
+    background: linear-gradient(135deg, #6366f1, #3b82f6);
+    color: #fff;
+    border-color: rgba(129, 140, 248, 0.35);
+    box-shadow: var(--glow-indigo);
+}
+.ws-btn-primary:hover:not(:disabled) {
+    filter: brightness(1.1);
+    box-shadow: 0 0 22px rgba(56, 189, 248, 0.45);
+}
+.ws-btn-danger {
+    background: linear-gradient(135deg, #f43f5e, #e11d48);
+    color: #fff;
+    box-shadow: 0 0 14px rgba(244, 63, 94, 0.3);
+}
+.ws-btn-danger:hover:not(:disabled) { filter: brightness(1.1); }
+.ws-btn-ghost {
+    background: rgba(255, 255, 255, 0.03);
+    border-color: var(--border);
+    color: var(--text-main);
+}
+.ws-btn-ghost:hover:not(:disabled) {
+    background: var(--bg-hover);
+    border-color: var(--border-neon);
+    color: #fff;
+}
+.ws-btn-ghost.is-active {
+    background: rgba(56, 189, 248, 0.14);
+    border-color: var(--neon-cyan);
+    color: var(--neon-cyan);
+    box-shadow: 0 0 12px rgba(56, 189, 248, 0.22);
+}
+.ws-icon-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    border: 1px solid transparent;
+    color: var(--text-muted);
+    cursor: pointer;
+    padding: 6px 8px;
+    border-radius: 8px;
+    transition: 0.18s;
+}
+.ws-icon-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+.ws-icon-btn:hover:not(:disabled) {
+    background: var(--bg-hover);
+    border-color: var(--border);
+    color: var(--neon-cyan);
+}
+/* =========================================================================
+   Файл: /_workspace/_resources/_css/workspace.css (Часть 2 из 5)
+   Описание: Верхняя панель, переключатель режимов, сайдбар и мультивыбор
+   ========================================================================= */
+.ws-app { display: flex; flex-direction: column; height: 100%; }
+.ws-topbar {
+    height: 50px;
+    background: rgba(17, 21, 32, 0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 14px;
+    gap: 8px;
+    flex-shrink: 0;
+    position: relative;
+}
+.ws-topbar::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(56, 189, 248, 0.4), rgba(99, 102, 241, 0.4), transparent);
+    pointer-events: none;
+}
+.ws-brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.ws-brand-title {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-weight: 700;
+    font-size: 1rem;
+    letter-spacing: -0.01em;
+    color: #fff;
+    white-space: nowrap;
+}
+.ws-root-badge {
+    background: rgba(56, 189, 248, 0.1);
+    color: var(--neon-cyan);
+    border: 1px solid rgba(56, 189, 248, 0.28);
+    padding: 2px 9px;
+    border-radius: 99px;
+    font-size: 0.75rem;
+    font-family: "JetBrains Mono", monospace;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 140px;
+}
+
+/* Переключатель режимов Редактор / Проводник */
+.ws-view-switch {
+    display: inline-flex;
+    background: #080a0f;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 3px;
+    gap: 3px;
+}
+.ws-view-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--text-muted);
+    font-size: 0.79rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.18s;
+}
+.ws-view-btn:hover { color: #fff; }
+.ws-view-btn.active {
+    background: var(--bg-elevated);
+    color: var(--neon-cyan);
+    border-color: rgba(56, 189, 248, 0.35);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+}
+
+.ws-top-actions { display: flex; align-items: center; gap: 7px; flex-shrink: 0; }
+
+.ws-main { display: flex; flex: 1; min-height: 0; position: relative; }
+
+/* Левая боковая панель */
+.ws-sidebar {
+    width: 320px;
+    background: var(--bg-side);
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+    transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), margin-left 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.ws-sidebar.is-collapsed { margin-left: -320px; }
+.ws-side-tabs {
+    display: flex;
+    padding: 6px;
+    gap: 6px;
+    border-bottom: 1px solid var(--border);
+    background: #0a0c12;
+}
+.ws-side-tab {
+    flex: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 8px 6px;
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    color: var(--text-muted);
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.18s;
+}
+.ws-side-tab:hover { color: #fff; background: rgba(255, 255, 255, 0.03); }
+.ws-side-tab.active {
+    color: #fff;
+    background: var(--bg-elevated);
+    border-color: rgba(56, 189, 248, 0.3);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.ws-side-panel { display: none; flex-direction: column; flex: 1; min-height: 0; }
+.ws-side-panel.active { display: flex; }
+
+.ws-fm-toolbar { display: flex; gap: 5px; padding: 8px; border-bottom: 1px solid var(--border); }
+.ws-tool-btn {
+    flex: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    background: var(--bg-bar);
+    border: 1px solid var(--border);
+    color: var(--text-main);
+    padding: 7px 6px;
+    border-radius: 8px;
+    font-size: 0.78rem;
+    cursor: pointer;
+    transition: 0.16s;
+    white-space: nowrap;
+}
+.ws-tool-btn-sq { flex: 0 0 32px; padding: 7px 0; }
+.ws-tool-btn:hover { background: var(--bg-elevated); border-color: var(--border-neon); color: var(--neon-cyan); }
+.ws-tool-btn.is-active {
+    background: rgba(56, 189, 248, 0.14);
+    border-color: var(--neon-cyan);
+    color: var(--neon-cyan);
+    box-shadow: 0 0 12px rgba(56, 189, 248, 0.24);
+}
+
+.ws-breadcrumbs {
+    padding: 7px 12px;
+    font-size: 0.79rem;
+    color: var(--text-muted);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    align-items: center;
+    background: rgba(8, 10, 15, 0.6);
+}
+.ws-crumb { color: var(--neon-cyan); cursor: pointer; padding: 2px 4px; border-radius: 4px; transition: 0.15s; }
+.ws-crumb:hover { background: rgba(56, 189, 248, 0.12); }
+
+/* Список файлов слева с чекбоксами мультивыбора (скрыты до включения режима выбора) */
+.ws-fm-list { flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 6px; }
+.ws-fm-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 6px 8px;
+    margin-bottom: 2px;
+    border-radius: 8px;
+    border: 1px solid transparent;
+    cursor: pointer;
+    gap: 6px;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+.ws-fm-item:hover { background: #131c2b; border-color: rgba(56, 189, 248, 0.18); }
+.ws-fm-item.is-active {
+    background: #171d33;
+    border-color: rgba(99, 102, 241, 0.4);
+    box-shadow: inset 3px 0 0 var(--neon-cyan);
+}
+.ws-fm-item.is-selected {
+    background: rgba(56, 189, 248, 0.11);
+    border-color: rgba(56, 189, 248, 0.36);
+}
+.ws-item-chk {
+    display: none;
+    width: 15px;
+    height: 15px;
+    accent-color: var(--neon-cyan);
+    cursor: pointer;
+    flex-shrink: 0;
+}
+body.ws-select-mode .ws-item-chk {
+    display: inline-block;
+}
+.ws-fm-left { display: flex; align-items: center; gap: 8px; min-width: 0; flex: 1; padding: 2px 0; }
+.ws-fm-name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 0.87rem; }
+.ws-fm-right { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+.ws-perm-tag {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.72rem;
+    color: var(--text-muted);
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--border);
+    padding: 2px 5px;
+    border-radius: 5px;
+}
+.ws-menu-trigger {
+    width: 26px;
+    height: 26px;
+    border-radius: 6px;
+    background: transparent;
+    border: 1px solid transparent;
+    color: var(--text-muted);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: 0.15s;
+}
+.ws-fm-item:hover .ws-menu-trigger,
+.ws-menu-trigger:hover {
+    background: rgba(56, 189, 248, 0.12);
+    border-color: rgba(56, 189, 248, 0.35);
+    color: var(--neon-cyan);
+}
+/* =========================================================================
+   Файл: /_workspace/_resources/_css/workspace.css (Часть 3 из 5)
+   Описание: Глобальный поиск, вкладки, выделение текста CodeMirror, статусбар
+   ========================================================================= */
+.ws-search-box { padding: 10px; border-bottom: 1px solid var(--border); }
+.ws-search-opts { display: flex; gap: 6px; margin-top: 6px; }
+.ws-check {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    margin: 9px 0;
+    cursor: pointer;
+}
+.ws-check input[type="checkbox"] { accent-color: var(--neon-cyan); width: 15px; height: 15px; }
+.ws-search-btns { display: flex; gap: 6px; }
+.ws-search-stat {
+    padding: 6px 12px;
+    font-size: 0.79rem;
+    color: var(--neon-cyan);
+    background: rgba(8, 10, 15, 0.6);
+    border-bottom: 1px solid var(--border);
+}
+.ws-search-results { flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 6px 0; }
+.ws-sr-file {
+    padding: 7px 12px;
+    font-weight: 600;
+    font-size: 0.82rem;
+    color: #93c5fd;
+    background: rgba(255, 255, 255, 0.02);
+    border-top: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.ws-sr-hit {
+    padding: 6px 12px 6px 24px;
+    font-size: 0.8rem;
+    font-family: "JetBrains Mono", monospace;
+    color: #cbd5e1;
+    cursor: pointer;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.ws-sr-hit:hover { background: var(--bg-hover); color: #fff; }
+.ws-sr-line { color: var(--neon-cyan); margin-right: 6px; font-weight: 600; }
+
+/* Правая зона редактора */
+.ws-workspace { flex: 1; display: flex; flex-direction: column; min-width: 0; background: var(--bg-main); }
+.ws-tabs-bar {
+    height: 40px;
+    background: #0a0c12;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    padding: 0 6px;
+    gap: 4px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    flex-shrink: 0;
+}
+.ws-tabs-bar[hidden] { display: none; }
+.ws-tabs-bar::-webkit-scrollbar { display: none; }
+.ws-tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    height: 30px;
+    padding: 0 11px;
+    border-radius: 7px;
+    border: 1px solid transparent;
+    color: var(--text-muted);
+    font-size: 0.83rem;
+    cursor: pointer;
+    user-select: none;
+    max-width: 210px;
+    flex-shrink: 0;
+    transition: 0.16s;
+}
+.ws-tab:hover { background: rgba(255, 255, 255, 0.04); color: #e2e8f0; }
+.ws-tab.active {
+    background: var(--bg-elevated);
+    color: #fff;
+    border-color: rgba(56, 189, 248, 0.35);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(56, 189, 248, 0.25);
+}
+.ws-tab-name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ws-tab-dirty {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--neon-cyan);
+    box-shadow: 0 0 8px var(--neon-cyan);
+    display: none;
+}
+.ws-tab.is-dirty .ws-tab-dirty { display: inline-block; }
+.ws-tab-close { font-size: 1.05rem; line-height: 1; opacity: 0.65; padding: 2px 4px; border-radius: 5px; }
+.ws-tab-close:hover { opacity: 1; background: rgba(244, 63, 94, 0.25); color: #fda4af; }
+
+.ws-editor-wrap { flex: 1; position: relative; min-height: 0; }
+.ws-editor-wrap[hidden] { display: none; }
+.ws-empty-state {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: var(--text-muted);
+    padding: 20px;
+    background: radial-gradient(circle at center, rgba(99, 102, 241, 0.06), transparent 60%);
+}
+.ws-empty-hero {
+    width: 64px;
+    height: 64px;
+    border-radius: 18px;
+    background: rgba(56, 189, 248, 0.08);
+    border: 1px solid rgba(56, 189, 248, 0.3);
+    color: var(--neon-cyan);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 16px;
+    box-shadow: 0 0 28px rgba(56, 189, 248, 0.18), inset 0 0 14px rgba(99, 102, 241, 0.2);
+}
+.ws-empty-hero .ws-ico { width: 30px; height: 30px; }
+
+.CodeMirror {
+    height: 100% !important;
+    font-family: "JetBrains Mono", "Fira Code", Consolas, monospace;
+    font-size: 13.5px;
+    line-height: 1.58;
+    background: #080a0f !important;
+}
+.CodeMirror-gutters {
+    background: #0b0e15 !important;
+    border-right: 1px solid var(--border) !important;
+}
+/* Аккуратное, хорошо читаемое выделение текста без резкой яркости */
+.cm-s-material-darker .CodeMirror-selected,
+.CodeMirror-selected {
+    background: rgba(56, 189, 248, 0.22) !important;
+}
+.cm-s-material-darker.CodeMirror-focused .CodeMirror-selected,
+.CodeMirror-focused .CodeMirror-selected {
+    background: rgba(56, 189, 248, 0.28) !important;
+}
+.cm-s-material-darker .CodeMirror-line::selection,
+.cm-s-material-darker .CodeMirror-line > span::selection,
+.cm-s-material-darker .CodeMirror-line > span > span::selection {
+    background: rgba(56, 189, 248, 0.28) !important;
+}
+.cm-s-material-darker .CodeMirror-cursor {
+    border-left: 2px solid #38bdf8 !important;
+}
+
+.ws-statusbar {
+    height: 28px;
+    background: linear-gradient(90deg, #312e81 0%, #1d4ed8 50%, #0369a1 100%);
+    border-top: 1px solid rgba(56, 189, 248, 0.35);
+    color: #f8fafc;
+    font-size: 0.76rem;
+    font-family: "JetBrains Mono", monospace;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 12px;
+    gap: 10px;
+    flex-shrink: 0;
+}
+#sbPath { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#sbMeta { white-space: nowrap; flex-shrink: 0; opacity: 0.9; }
+/* =========================================================================
+   Файл: /_workspace/_resources/_css/workspace.css (Часть 4 из 5)
+   Описание: Сетка плиток Проводника, чекбоксы и плавающая панель массовых действий
+   ========================================================================= */
+.ws-grid-editor-bar {
+    height: 44px;
+    background: #101522;
+    border-bottom: 1px solid rgba(56, 189, 248, 0.3);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 14px;
+    gap: 10px;
+    flex-shrink: 0;
+}
+.ws-grid-editor-bar[hidden] { display: none; }
+.ws-grid-ed-info {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.85rem;
+    color: #fff;
+}
+.ws-grid-ed-dirty { color: var(--neon-cyan); font-size: 0.78rem; }
+
+.ws-grid-view {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    background: radial-gradient(circle at top right, rgba(56, 189, 248, 0.05), transparent 50%), var(--bg-main);
+}
+.ws-grid-view[hidden] { display: none; }
+
+.ws-grid-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 12px 16px;
+    background: rgba(13, 16, 23, 0.85);
+    border-bottom: 1px solid var(--border);
+}
+.ws-grid-crumbs {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 5px;
+    font-size: 0.86rem;
+    color: var(--text-muted);
+}
+.ws-grid-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+
+.ws-grid-cards {
+    flex: 1;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    padding: 16px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 12px;
+    align-content: start;
+}
+
+.ws-tile {
+    position: relative;
+    background: #0e121b;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px 10px 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    cursor: pointer;
+    transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease;
+    user-select: none;
+}
+.ws-tile:hover {
+    background: #131926;
+    border-color: rgba(56, 189, 248, 0.45);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45), 0 0 14px rgba(56, 189, 248, 0.15);
+    transform: translateY(-2px);
+}
+.ws-tile.is-selected {
+    background: rgba(56, 189, 248, 0.11);
+    border-color: var(--neon-cyan);
+    box-shadow: 0 0 16px rgba(56, 189, 248, 0.22);
+}
+.ws-tile-chk {
+    position: absolute;
+    top: 9px;
+    left: 9px;
+    z-index: 3;
+    width: 17px;
+    height: 17px;
+}
+.ws-tile-menu-btn {
+    position: absolute;
+    top: 7px;
+    right: 7px;
+    width: 26px;
+    height: 26px;
+    border-radius: 7px;
+    background: rgba(8, 10, 15, 0.72);
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 2;
+    transition: 0.15s;
+}
+.ws-tile-menu-btn:hover {
+    border-color: var(--neon-cyan);
+    color: var(--neon-cyan);
+    background: #0d1320;
+}
+
+.ws-tile-thumb {
+    width: 100%;
+    height: 82px;
+    border-radius: 8px;
+    background: rgba(8, 10, 15, 0.65);
+    border: 1px solid rgba(255, 255, 255, 0.04);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 9px;
+    overflow: hidden;
+    position: relative;
+}
+.ws-tile-thumb .ws-ico { width: 38px; height: 38px; }
+.ws-tile-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+.ws-tile-ext {
+    position: absolute;
+    bottom: 5px;
+    left: 6px;
+    font-size: 0.65rem;
+    font-weight: 700;
+    font-family: "JetBrains Mono", monospace;
+    text-transform: uppercase;
+    padding: 1px 5px;
+    border-radius: 4px;
+    background: rgba(8, 10, 15, 0.85);
+    color: var(--neon-cyan);
+    border: 1px solid rgba(56, 189, 248, 0.3);
+}
+.ws-tile-name {
+    width: 100%;
+    font-size: 0.83rem;
+    font-weight: 500;
+    color: var(--text-main);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.ws-tile-sub {
+    font-size: 0.72rem;
+    color: var(--text-muted);
+    margin-top: 3px;
+}
+
+/* Плавающая нижняя панель массовых операций */
+.ws-batch-bar {
+    position: fixed;
+    bottom: 38px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 95;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 8px 12px 8px 16px;
+    background: rgba(15, 20, 32, 0.96);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(56, 189, 248, 0.48);
+    border-radius: 12px;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.75), 0 0 22px rgba(56, 189, 248, 0.25);
+    max-width: calc(100vw - 24px);
+}
+.ws-batch-bar[hidden] { display: none; }
+.ws-batch-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.ws-batch-count {
+    font-size: 0.83rem;
+    font-weight: 600;
+    color: var(--neon-cyan);
+    white-space: nowrap;
+}
+.ws-batch-actions {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+/* =========================================================================
+   Файл: /_workspace/_resources/_css/workspace.css (Часть 5 из 5)
+   Описание: Тосты в правом верхнем углу, тултипы и адаптив под смартфоны
+   ========================================================================= */
+@keyframes wsToastIn {
+    from { opacity: 0; transform: translateY(-8px) scale(0.97); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.ws-toast-box {
+    position: fixed;
+    top: 56px;
+    right: 14px;
+    z-index: 250;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 8px;
+    pointer-events: none;
+}
+.ws-toast {
+    position: relative;
+    overflow: hidden;
+    pointer-events: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    min-width: 240px;
+    max-width: 360px;
+    background: rgba(17, 21, 32, 0.96);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--neon-cyan);
+    color: #fff;
+    padding: 10px 10px 12px 14px;
+    border-radius: 9px;
+    font-size: 0.83rem;
+    line-height: 1.4;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6), 0 0 16px rgba(56, 189, 248, 0.2);
+    animation: wsToastIn 0.18s ease-out;
+}
+.ws-toast-msg { flex: 1; word-break: break-word; }
+.ws-toast-close {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    flex-shrink: 0;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid transparent;
+    border-radius: 6px;
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: 0.15s;
+}
+.ws-toast-close .ws-ico { width: 13px; height: 13px; }
+.ws-toast-close:hover { background: rgba(255, 255, 255, 0.1); border-color: var(--border); color: #fff; }
+.ws-toast-bar {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--neon-cyan), var(--neon-indigo));
+    box-shadow: 0 0 8px rgba(56, 189, 248, 0.65);
+    transform-origin: left center;
+}
+.ws-toast.err {
+    border-left-color: var(--danger);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6), 0 0 16px rgba(244, 63, 94, 0.24);
+}
+.ws-toast.err .ws-toast-bar { background: linear-gradient(90deg, #fb7185, var(--danger)); box-shadow: 0 0 8px rgba(244, 63, 94, 0.65); }
+.ws-toast.ok {
+    border-left-color: var(--success);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6), 0 0 16px rgba(16, 185, 129, 0.24);
+}
+.ws-toast.ok .ws-toast-bar { background: linear-gradient(90deg, #34d399, var(--success)); box-shadow: 0 0 8px rgba(16, 185, 129, 0.65); }
+
+/* Неоновые тултипы */
+.ws-tooltip {
+    position: fixed;
+    z-index: 350;
+    pointer-events: none;
+    background: rgba(13, 17, 26, 0.96);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    color: #f1f5f9;
+    border: 1px solid rgba(56, 189, 248, 0.4);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.65), 0 0 12px rgba(56, 189, 248, 0.22);
+    padding: 5px 10px;
+    border-radius: 7px;
+    font-size: 0.77rem;
+    font-weight: 500;
+    white-space: nowrap;
+    max-width: 280px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    opacity: 0;
+    transform: translateY(4px);
+    transition: opacity 0.14s ease, transform 0.14s ease;
+}
+.ws-tooltip.is-visible { opacity: 1; transform: translateY(0); }
+
+@media (hover: none), (pointer: coarse) {
+    .ws-tooltip { display: none !important; }
+}
+
+@media (max-width: 768px) {
+    .ws-input { font-size: 16px; }
+    .ws-root-badge, .ws-brand-title { display: none; }
+    .ws-topbar { padding: 0 8px; height: 50px; }
+    .ws-btn { padding: 7px 10px; font-size: 0.81rem; }
+
+    .ws-sidebar {
+        position: fixed;
+        top: 50px;
+        bottom: 28px;
+        left: 0;
+        width: 100%;
+        max-width: 100%;
+        z-index: 50;
+        margin-left: 0 !important;
+        transform: translateX(0);
+    }
+    .ws-sidebar.is-collapsed {
+        transform: translateX(-100%);
+        pointer-events: none;
+    }
+
+    .ws-fm-item { padding: 10px; }
+    .ws-menu-trigger { width: 32px; height: 32px; }
+    .ws-grid-cards { grid-template-columns: repeat(auto-fill, minmax(125px, 1fr)); padding: 12px; gap: 10px; }
+    .ws-toast-box { top: 56px; left: 12px; right: 12px; align-items: stretch; }
+    .ws-toast { max-width: 100%; }
+    .ws-batch-bar {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 8px;
+        padding: 8px 10px;
+        bottom: 34px;
+    }
+}
+
+@media (max-width: 440px) {
+    .ws-view-btn span:not(.ws-ico) { display: none; }
+    .ws-top-actions { gap: 4px; }
+    .ws-search-opts { flex-direction: column; }
+}
